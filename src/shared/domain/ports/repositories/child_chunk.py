@@ -1,7 +1,7 @@
 from typing import Protocol
 from uuid import UUID
 
-from shared.domain.entities.child_chunk import ChildChunk
+from src.shared.domain.entities.child_chunk import ChildChunk
 
 
 class ChildChunkRepository(Protocol):

@@ -1,9 +1,8 @@
-# src/shared/domain/ports/repositories/embedding.py
 from dataclasses import dataclass
 from typing import Protocol
 from uuid import UUID
 
-from shared.domain.entities.embedding import Embedding
+from src.shared.domain.entities.embedding import Embedding
 
 
 @dataclass(frozen=True)

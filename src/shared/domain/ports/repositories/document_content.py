@@ -1,7 +1,7 @@
 from typing import Protocol
 from uuid import UUID
 
-from shared.domain.entities.document_content import DocumentContent
+from src.shared.domain.entities.document_content import DocumentContent
 
 
 class DocumentContentRepository(Protocol):

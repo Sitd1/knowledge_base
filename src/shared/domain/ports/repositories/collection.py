@@ -1,8 +1,7 @@
-# src/shared/domain/ports/repositories/collection.py
 from typing import Protocol
 from uuid import UUID
 
-from shared.domain.entities.collection import Collection
+from src.shared.domain.entities.collection import Collection
 
 
 class CollectionRepository(Protocol):

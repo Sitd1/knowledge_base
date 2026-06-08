@@ -1,8 +1,7 @@
-# src/shared/domain/ports/repositories/document.py
 from typing import Protocol
 from uuid import UUID
 
-from shared.domain.entities.document import Document, DocumentStatus
+from src.shared.domain.entities.document import Document, DocumentStatus
 
 
 class DocumentRepository(Protocol):
