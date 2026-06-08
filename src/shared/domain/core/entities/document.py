@@ -30,6 +30,3 @@ class Document:
     meta_info: dict[str, Any] = field(default_factory=dict)
     created_at: datetime = field(default_factory=lambda: datetime.now(UTC))
     processed_at: datetime | None = None
-
-
-
