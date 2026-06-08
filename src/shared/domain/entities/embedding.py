@@ -1,45 +1,20 @@
-from __future__ import annotations
-
 from dataclasses import dataclass, field
-from enum import Enum
+from datetime import datetime, UTC
+from uuid import UUID
 
-
-class EmbeddingTypes(str, Enum):
-    CHILD_TEXT = "child_text"
-    PARENT_SUMMARY = "parent_summary"
-    DOCUMENT_SUMMARY = "document_summary"
 
 @dataclass
-class EmbeddingEntity:
-    embedding: list[float]
-    model_name: str
-    embedding_type: EmbeddingTypes
+class Embedding:
+    """
+    Векторное представление child chunk'а.
 
-    child_chunk_id: int | None = None
-    parent_chunk_id: int | None = None
-    doc_id: int | None = None
+    1:1 с ChildChunk — child_id одновременно и FK, и PK.
+    Хранит модель, которой был сгенерирован вектор: при смене embedder'а
+    старые векторы несовместимы с новыми запросами и подлежат пересчёту.
+    """
+    child_id: UUID  # 1:1 с ChildChunk, child_id — и FK, и PK
+    vector: list[float]
+    model: str  # имя/версия embedding-модели, напр. "text-embedding-3-large"
+    dim: int  # размерность вектора — денормализация для быстрой валидации
 
-    def validate_ids(self):
-        if self.embedding_type is EmbeddingTypes.CHILD_TEXT:
-            if self.child_chunk_id is None:
-                raise ValueError("Child Chunk ID is required")
-            if self.parent_chunk_id is None:
-                raise ValueError("Parent Chunk ID is required")
-            if self.doc_id is None:
-                raise ValueError("Document ID is required")
-
-        if self.embedding_type is EmbeddingTypes.PARENT_SUMMARY:
-            if self.parent_chunk_id is None:
-                raise ValueError("Parent Chunk ID is required")
-            if self.doc_id is None:
-                raise ValueError("Document ID is required")
-            if self.child_chunk_id is not None:
-                raise ValueError("Child Chunk ID is not required")
-
-        if self.embedding_type is EmbeddingTypes.DOCUMENT_SUMMARY:
-            if self.doc_id is None:
-                raise ValueError("Document ID is required")
-            if self.parent_chunk_id is not None:
-                raise ValueError("Parent Chunk ID is not required")
-            if self.child_chunk_id is not None:
-                raise ValueError("Child Chunk ID is not required")
+    created_at: datetime = field(default_factory=lambda: datetime.now(UTC))
