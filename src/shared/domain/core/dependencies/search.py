@@ -5,8 +5,8 @@ from src.shared.infrastructure.database.async_connection.session import get_sess
 from src.retrieve.search.hybrid_search import HybridSearcher
 from src.retrieve.expand.context_expander import ContextExpander
 from src.retrieve.generation.generation import Generator
-from src.shared.infrastructure.clients.embedding.embedding import get_embedding_service
-from src.shared.infrastructure.clients.llm import get_llm_client
+from shared.infrastructure.embedding.embedding import get_embedding_service
+from shared.infrastructure.llm import get_llm_client
 
 from src.shared.domain.core.use_cases.search.semantic_search import SemanticSearchUseCase
 from src.shared.domain.core.use_cases.search.hybrid_search import HybridSearchUseCase

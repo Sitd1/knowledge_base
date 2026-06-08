@@ -8,7 +8,7 @@ from sqlalchemy.orm import selectinload
 from src.shared.infrastructure.database.models import ChunkEmbedding
 from src.shared.infrastructure.database.models.document import Document
 from src.shared.infrastructure.database.repositories.base import BaseRepository
-from src.shared.domain.core.entities.document import UploadedDocument, DocumentStatus
+from shared.domain.entities.document import UploadedDocument, DocumentStatus
 
 logger = logging.getLogger(__name__)
 

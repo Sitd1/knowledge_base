@@ -9,7 +9,7 @@ from sqlalchemy import (
 from sqlalchemy.dialects.postgresql import JSONB
 from sqlalchemy.orm import Mapped, mapped_column, relationship
 
-from src.shared.domain.core.entities.chunk import SectionLevel
+from shared.domain.entities import SectionLevel
 from src.shared.infrastructure.database.models.base import Base
 
 

@@ -2,8 +2,8 @@ import logging
 from dataclasses import dataclass, field
 from typing import Any
 
-from src.shared.domain.core.entities.chunk import ParentChunkEntity, SectionLevel
-from src.shared.domain.core.entities.document import DocumentStatus
+from shared.domain.entities import ParentChunkEntity, SectionLevel
+from shared.domain.entities.document import DocumentStatus
 from src.ingestion.chunking.chunkers import DocumentChunkerInterface
 
 logger = logging.getLogger(__name__)

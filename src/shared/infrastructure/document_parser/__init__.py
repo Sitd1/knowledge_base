@@ -1,4 +1,4 @@
-from src.shared.infrastructure.clients.document_parser.client import (
+from shared.infrastructure.document_parser.client import (
     DocumentParserClient,
     DocumentParserClientError,
 )

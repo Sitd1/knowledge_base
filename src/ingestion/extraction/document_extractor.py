@@ -7,7 +7,7 @@ from pathlib import Path
 from typing import Union, BinaryIO, Any, Optional
 
 from src.ingestion.extraction.parsers.registry import ParserRegistry
-from src.shared.domain.core.entities.document import ExtractedDocument
+from shared.domain.entities import ExtractedDocument
 
 logger = logging.getLogger(__name__)
 

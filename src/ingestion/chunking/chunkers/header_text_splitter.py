@@ -3,7 +3,7 @@ from __future__ import annotations
 from langchain_text_splitters import MarkdownHeaderTextSplitter
 
 from src.shared.config.document_processor_config import DocumentProcessorConfig
-from src.shared.domain.core.entities.chunk import SectionLevel
+from shared.domain.entities import SectionLevel
 from src.ingestion.chunking.chunkers.base import ParentTextChunk
 
 _SPLIT_LEVELS: list[SectionLevel] = [

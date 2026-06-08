@@ -1,7 +1,7 @@
 import logging
 
 from src.shared.config.document_parser_config import document_parser_config
-from src.shared.infrastructure.clients.document_parser import (
+from shared.infrastructure.document_parser import (
     DocumentParserClient,
     DocumentParserClientError,
 )

@@ -2,7 +2,7 @@ import logging
 from dataclasses import dataclass
 from typing import Optional, Any
 
-from src.shared.domain.core.entities.document import UploadedDocument, DocumentStatus
+from shared.domain.entities.document import UploadedDocument, DocumentStatus
 from src.shared.domain.core.services.content_hash import sha256_bytes  # ToDo: убрать и передавать уже в инициализации
 
 logger = logging.getLogger(__name__)

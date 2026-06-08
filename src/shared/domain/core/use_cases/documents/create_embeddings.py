@@ -19,8 +19,8 @@
 import logging
 from dataclasses import dataclass, replace
 from typing import Any
-from src.shared.domain.core.entities.document import DocumentStatus
-from src.shared.domain.core.entities.embedding import EmbeddingTypes, EmbeddingEntity
+from shared.domain.entities.document import DocumentStatus
+from shared.domain.entities.embedding import EmbeddingTypes, EmbeddingEntity
 
 logger = logging.getLogger(__name__)
 

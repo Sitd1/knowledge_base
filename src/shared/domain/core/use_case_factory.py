@@ -31,8 +31,8 @@ from src.shared.domain.core.use_cases.documents.contextualize_child_chunks impor
     ContextualizeChildChunksUseCase,
     BatchContextualizeChildChunksUseCase,
 )
-from src.shared.infrastructure.clients.embedding.embedding import get_embedding_service
-from src.shared.infrastructure.clients.llm import get_llm_client
+from shared.infrastructure.embedding.embedding import get_embedding_service
+from shared.infrastructure.llm import get_llm_client
 from src.shared.infrastructure.database.repositories.document import DocumentRepository
 from src.shared.infrastructure.database.repositories.parent_chunk import ParentChunkRepository
 from src.shared.infrastructure.database.repositories.child_chunk import ChildChunkRepository

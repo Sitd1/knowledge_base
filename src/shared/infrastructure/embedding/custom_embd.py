@@ -81,7 +81,7 @@ def get_embedding_service():
 
     if use_mock:
         logger.debug("Using MockEmbeddingService for faster debugging")
-        from src.shared.infrastructure.clients.embedding.mock_embedding import MockEmbeddingService
+        from shared.infrastructure.embedding.mock_embedding import MockEmbeddingService
         return MockEmbeddingService()
     else:
         logger.debug("Using real EmbeddingService")

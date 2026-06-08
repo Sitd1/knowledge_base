@@ -3,7 +3,7 @@ import logging
 from dataclasses import dataclass, field
 from typing import Any
 
-from src.shared.domain.core.entities.document import DocumentStatus
+from shared.domain.entities.document import DocumentStatus
 from src.shared.config.llm_config import llm_config  # ToDo: убрать
 from src.ingestion.summarization.chunk_contextualizer import ChunkContextualizer
 

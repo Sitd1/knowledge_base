@@ -2,8 +2,8 @@ import logging
 from dataclasses import dataclass, field
 from typing import Any
 
-from src.shared.domain.core.entities.chunk import ChildChunkEntity
-from src.shared.domain.core.entities.document import DocumentStatus
+from shared.domain.entities import ChildChunkEntity
+from shared.domain.entities.document import DocumentStatus
 from src.ingestion.chunking.chunkers.recursive_child_splitter import RecursiveChildSplitter
 
 logger = logging.getLogger(__name__)

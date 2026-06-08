@@ -11,7 +11,7 @@ from src.ingestion.extraction.parsers.spreadsheet_parser import SpreadsheetParse
 from src.ingestion.extraction.parsers.text_parser import TextParser
 from src.ingestion.extraction.parsers.visio_parser import VisioParser
 from src.ingestion.extraction.parsers.xml_parser import XMLStructureParser
-from src.shared.infrastructure.clients.document_parser import DocumentParserClientError
+from shared.infrastructure.document_parser import DocumentParserClientError
 # from src.ingestion.extraction.parsers.mpp_parser import MppParser
 
 logger = logging.getLogger(__name__)

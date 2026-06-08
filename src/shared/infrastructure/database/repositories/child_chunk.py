@@ -4,7 +4,7 @@ from typing import List, Optional
 from sqlalchemy import select
 from sqlalchemy.ext.asyncio import AsyncSession
 
-from src.shared.domain.core.entities.chunk import ChildChunkEntity
+from shared.domain.entities import ChildChunkEntity
 from src.shared.infrastructure.database.models.chunks.child_chunk import ChildChunk
 from src.shared.infrastructure.database.repositories.base import BaseRepository
 

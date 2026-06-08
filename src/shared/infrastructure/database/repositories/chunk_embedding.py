@@ -3,7 +3,7 @@ import logging
 from sqlalchemy.ext.asyncio import AsyncSession
 from sqlalchemy.dialects.postgresql import insert
 
-from src.shared.domain.core.entities.embedding import EmbeddingEntity
+from shared.domain.entities.embedding import EmbeddingEntity
 from src.shared.infrastructure.database.models.embedding.chunk_embedding import ChunkEmbedding
 from src.shared.infrastructure.database.repositories.base import BaseRepository
 
