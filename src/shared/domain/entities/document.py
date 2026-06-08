@@ -1,8 +1,8 @@
 from dataclasses import dataclass, field
-from typing import Optional, Dict, Any
-from enum import StrEnum
-from uuid import UUID, uuid4
 from datetime import datetime, UTC
+from enum import StrEnum
+from typing import Any
+from uuid import UUID, uuid4
 
 
 class DocumentStatus(StrEnum):
