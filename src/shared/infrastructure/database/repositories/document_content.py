@@ -1,4 +1,4 @@
-"""SQLAlchemy-реализация DocumentContentRepository."""
+# src/shared/infrastructure/database/repositories/document_content.py
 
 from uuid import UUID
 
@@ -15,25 +15,22 @@ class SqlAlchemyDocumentContentRepository:
     def __init__(self, session: AsyncSession) -> None:
         self._session = session
 
-    async def save(self, content: DocumentContent) -> None:
-        """Upsert по document_id. Перезаписывает только переданные поля."""
-        # Шаг 1: формируем set-словарь только из непустых полей
-        values: dict[str, object] = {"document_id": content.document_id}
-        if content.markdown is not None:
-            values["markdown"] = content.markdown
-        if content.raw_bytes is not None:
-            values["raw_bytes"] = content.raw_bytes
+    async def save_raw_bytes(self, document_id: UUID, raw_bytes: bytes) -> None:
+        stmt = pg_insert(DocumentContentModel).values(
+            document_id=document_id, raw_bytes=raw_bytes,
+        ).on_conflict_do_update(
+            index_elements=[DocumentContentModel.document_id],
+            set_={"raw_bytes": pg_insert(DocumentContentModel).excluded.raw_bytes},
+        )
+        await self._session.execute(stmt)
 
-        # Шаг 2: ON CONFLICT DO UPDATE по PK, апдейтим только переданные поля
-        stmt = pg_insert(DocumentContentModel).values(**values)
-        update_set = {k: stmt.excluded[k] for k in values if k != "document_id"}
-        if update_set:
-            stmt = stmt.on_conflict_do_update(
-                index_elements=[DocumentContentModel.document_id],
-                set_=update_set,
-            )
-        else:
-            stmt = stmt.on_conflict_do_nothing()
+    async def save_markdown(self, document_id: UUID, markdown: str) -> None:
+        stmt = pg_insert(DocumentContentModel).values(
+            document_id=document_id, markdown=markdown,
+        ).on_conflict_do_update(
+            index_elements=[DocumentContentModel.document_id],
+            set_={"markdown": pg_insert(DocumentContentModel).excluded.markdown},
+        )
         await self._session.execute(stmt)
 
     async def get(self, document_id: UUID) -> DocumentContent | None:

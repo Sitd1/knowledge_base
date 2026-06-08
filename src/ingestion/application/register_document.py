@@ -1,16 +1,12 @@
-"""Use case: зарегистрировать документ в коллекции.
-
-Сохраняет сырые байты + создаёт Document со статусом PENDING.
-Дальнейший пайплайн (parse/chunk/embed) — отдельные use case'ы.
-"""
+# src/ingestion/application/register_document.py
 
 import hashlib
 from dataclasses import dataclass
-from datetime import UTC, datetime
-from uuid import UUID, uuid4
+from pathlib import Path
+from uuid import UUID
 
-from src.shared.domain.entities.document import Document, DocumentStatus
-from src.shared.domain.entities.document_content import DocumentContent
+from src.shared.domain.entities.document import Document
+from src.shared.domain.entities.document_content import DocumentContent  # noqa: F401  # импорт для типов
 from src.shared.domain.exceptions import CollectionNotFound
 from src.shared.domain.ports.repositories.collection import CollectionRepository
 from src.shared.domain.ports.repositories.document import DocumentRepository
@@ -39,30 +35,25 @@ class RegisterDocument:
 
     async def execute(self, data: RegisterDocumentInput) -> Document:
         # Шаг 1: коллекция должна существовать
-        collection = await self._collections.get_by_id(data.collection_id)
-        if collection is None:
+        if await self._collections.get_by_id(data.collection_id) is None:
             raise CollectionNotFound(data.collection_id)
 
-        # Шаг 2: hash от сырых байтов
+        # Шаг 2: производные поля
         content_hash = hashlib.sha256(data.content).hexdigest()
+        extension = Path(data.filename).suffix.lstrip(".").lower()
 
-        # Шаг 3: создаём Document; конфликт hash в коллекции → DocumentAlreadyExists из репо
-        now = datetime.now(UTC)
+        # Шаг 3: создаём Document; id/status/created_at — через дефолты сущности.
+        # Конфликт (collection_id, content_hash) → DocumentAlreadyExists из репо.
         document = Document(
-            id=uuid4(),
             collection_id=data.collection_id,
             filename=data.filename,
             content_hash=content_hash,
-            status=DocumentStatus.PENDING,
-            summary=None,
-            created_at=now,
-            updated_at=now,
+            extension=extension,
+            size_bytes=len(data.content),
         )
         document = await self._documents.create(document)
 
-        # Шаг 4: сохраняем сырые байты в DocumentContent
-        await self._contents.save(
-            DocumentContent(document_id=document.id, raw_bytes=data.content)
-        )
+        # Шаг 4: сырые байты в DocumentContent
+        await self._contents.save_raw_bytes(document.id, data.content)
 
         return document

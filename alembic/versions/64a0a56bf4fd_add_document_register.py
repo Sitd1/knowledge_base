@@ -1,20 +1,11 @@
-"""add document register
-
-Revision ID: 64a0a56bf4fd
-Revises: 0001_init
-Create Date: 2026-06-08 17:07:41.870364
-
-"""
-from typing import Sequence, Union
+"""documents and document_contents"""
 
 from alembic import op
 import sqlalchemy as sa
 from sqlalchemy.dialects import postgresql
 
-
-# revision identifiers, used by Alembic.
-revision: str = '0002_documents'
-down_revision: str = '0001_init'
+revision = "0002_documents"
+down_revision = "0001_init"
 
 
 def upgrade() -> None:
@@ -24,10 +15,17 @@ def upgrade() -> None:
         sa.Column("collection_id", postgresql.UUID(as_uuid=True), nullable=False),
         sa.Column("filename", sa.String(512), nullable=False),
         sa.Column("content_hash", sa.String(64), nullable=False),
+        sa.Column("extension", sa.String(32), nullable=False),
+        sa.Column("size_bytes", sa.Integer(), nullable=False),
         sa.Column("status", sa.String(32), nullable=False),
         sa.Column("summary", sa.Text(), nullable=True),
+        sa.Column("error_message", sa.Text(), nullable=True),
+        sa.Column(
+            "meta_info", postgresql.JSONB(astext_type=sa.Text()),
+            nullable=False, server_default=sa.text("'{}'::jsonb"),
+        ),
         sa.Column("created_at", sa.DateTime(timezone=True), nullable=False),
-        sa.Column("updated_at", sa.DateTime(timezone=True), nullable=False),
+        sa.Column("updated_at", sa.DateTime(timezone=True), nullable=True),
         sa.PrimaryKeyConstraint("id", name="pk_documents"),
         sa.ForeignKeyConstraint(
             ["collection_id"], ["collections.id"],
@@ -39,9 +37,7 @@ def upgrade() -> None:
             name="uq_documents_collection_id_content_hash",
         ),
     )
-    op.create_index(
-        "ix_documents_collection_id", "documents", ["collection_id"],
-    )
+    op.create_index("ix_documents_collection_id", "documents", ["collection_id"])
 
     op.create_table(
         "document_contents",
