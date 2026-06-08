@@ -16,3 +16,12 @@ class CollectionResponse(BaseModel):
     name: str
     embedding_model: str
     created_at: datetime
+
+
+class DocumentResponse(BaseModel):
+    id: UUID
+    collection_id: UUID
+    filename: str
+    content_hash: str
+    status: str
+    created_at: datetime

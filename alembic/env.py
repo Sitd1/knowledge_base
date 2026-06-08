@@ -9,7 +9,7 @@ from alembic import context
 
 from src.shared.config.database_config import database_config # исправлено
 from src.shared.infrastructure.database.models.base import Base # исправлено
-from src.shared.infrastructure.database.models import collection # исправлено
+from src.shared.infrastructure.database.models import collection, document, document_content  # noqa
 
 # this is the Alembic Config object, which provides
 # access to the values within the .ini file in use.
