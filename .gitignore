@@ -1,0 +1,8 @@
+/.env
+/data_example/
+/logs/app.log
+/notebooks/
+/.idea/
+/.cursor/
+*.logs
+/data_for_test/

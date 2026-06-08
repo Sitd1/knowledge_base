@@ -1,0 +1,61 @@
+services:
+  db:
+    image: pgvector/pgvector:pg16
+    container_name: knowledge_base_postgres
+    environment:
+      POSTGRES_USER: ${DB_USER}
+      POSTGRES_PASSWORD: ${DB_PASSWORD}
+      POSTGRES_DB: ${DB_NAME}
+    ports:
+      - "${DB_PORT}:5432"
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+    networks:
+      - knowledge_base_network
+    restart: always
+    healthcheck:
+      test: [ "CMD-SHELL", "pg_isready -U $${POSTGRES_USER} -d $${POSTGRES_DB}" ]
+      interval: 5s
+      timeout: 5s
+      retries: 5
+    logging:
+      driver: "json-file"
+      options:
+        max-size: "100m"
+        max-file: "5"
+
+  app:
+    build: .
+    platform: linux/amd64
+    container_name: knowledge_base_app
+    ports:
+      - "${APP_PORT:-8000}:${APP_PORT:-8000}"
+    env_file:
+      - .env
+    environment:
+      - DB_HOST=db
+      - DB_PORT=${DB_PORT}
+      - EMBED_BASE_URL=${EMBED_BASE_URL}
+      - APP_PORT=${APP_PORT:-8000}
+      - USE_MOCK_EMBEDDING=${USE_MOCK_EMBEDDING}
+    extra_hosts:
+      - "host.docker.internal:host-gateway"
+    depends_on:
+      db:
+        condition: service_healthy
+    networks:
+      - knowledge_base_network
+    restart: always
+    healthcheck:
+      test: [ "CMD-SHELL", "curl -f http://localhost:${APP_PORT:-8000}/health || exit 1" ]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+      start_period: 40s
+
+volumes:
+  postgres_data:
+
+networks:
+  knowledge_base_network:
+    driver: bridge
