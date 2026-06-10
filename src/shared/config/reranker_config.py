@@ -13,7 +13,7 @@ class RerankerConfig(ConfigBase):
     model: str
     base_url: str
     top_n: int
-    timeout: float
+    timeout: float = 60
 
 
 reranker_config = RerankerConfig()
