@@ -104,4 +104,3 @@ if __name__ == "__main__":
             print(f"{i}. score={result.relevance_score:.4f}  {docs[result.index]}")
 
     asyncio.run(main())
-
